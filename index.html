@@ -737,7 +737,8 @@ const TIMETABLE = [
 /* One-off changes. Cancelled: date → slot ids. Confirm: a date the week rule is unsure about. */
 /* Pathology's own 2026/27 schedules (SIS, did=357295 lectures / 357296 practicals, both dated
    8 Sep 2026): nothing in week 1, and the 15 Oct lecture is "Moodle only". */
-const TIMETABLE_CANCELLED = { "2026-10-01":["pat-lec"], "2026-10-02":["pat-prac"], "2026-10-15":["pat-lec"], "2026-10-16":["mpe-lec"], "2026-11-26":["pat-lec"] };
+const TIMETABLE_CANCELLED = { "2026-10-01":["pat-lec"], "2026-10-02":["pat-prac"], "2026-10-15":["pat-lec"], "2026-10-16":["mpe-lec"], "2026-11-26":["pat-lec"], "2026-12-04":["pat-prac"] };
+  /* 4 Dec 2026 pat-prac: cancelled; both tumour topics are covered on Fri 11 Dec (SIS message from the department, 1 Dec). */
   /* 26 Nov 2026 pat-lec: cancelled due to illness, lecture as PDF on Moodle (SIS message from the department, 26 Nov). */
   /* 13 Nov 2026 mpe-lec: cancelled by the SIS message of 9 Nov, reinstated by the SIS message of 10 Nov (starts 12:30). */
 const TIMETABLE_CONFIRM   = {};   // empty since 1 Oct 2026: Simulation Medicine on 6 Jan was the one entry, and it does not run
@@ -779,11 +780,11 @@ const TIMETABLE_NOTES = {
                   "pat-lec":"Cancelled (illness) — the lecture is on Moodle as a PDF. Pathology of the GIT. — Daumová" },
   "2026-11-27": { "pat-prac":"06. Immunopathology." },
   "2026-12-03": { "pat-lec":"Pathology of the liver, biliary tree and pancreas. — Michalová" },
-  "2026-12-04": { "pat-prac":"07. Epithelial tumors." },
+  "2026-12-04": { "pat-prac":"Cancelled — 07. Epithelial tumors moves to Fri 11 Dec, together with 08 (SIS message from the department, 1 Dec)." },
   "2026-12-08": { "iim-prac":"The practical exam window opens next Tuesday. Print the “Application for the practical exam / Examination record” form from SIS (it sits beside the exam questions) and fill in your half." },
   "2026-12-10": { "mpe-sem":"Communication with elderly patients. Important aspects of senior age.",
                   "pat-lec":"Pathology of the cardiovascular system. — Skálová" },
-  "2026-12-11": { "pat-prac":"08. Mesenchymal and other tumors." },
+  "2026-12-11": { "pat-prac":"07. Epithelial tumors and 08. Mesenchymal and other tumors — both today, after the 4 Dec practical was cancelled (SIS message from the department, 1 Dec)." },
   "2026-12-15": { "iim-prac":"Practical exam window: it is sat in class time in the last two weeks, with the parallel group’s teacher — 5A, doc. Hirmerová — if possible. Bring the “Application for the practical exam / Examination record” form, printed from SIS with your half filled in; once the examiner has written the result on it, hand it in at the 2nd Department of Internal Medicine’s office." },
   "2026-12-17": { "pat-lec":"Pathology of the endocrine system. — Daumová" },
   "2026-12-18": { "pat-prac":"14. Gastrointestinal tract." },
@@ -867,8 +868,8 @@ const CLASS_TOPICS = {
       { date:"2026-11-13", what:"05. Etiological pathology", codes:["PAT030","PAT031","PAT032","PAT033","PAT034","PAT035","PAT036","PAT037","PAT038"] },
       { date:"2026-11-20", what:"09. Pathology of reproduction — pregnancy, fetus and newborn (Moodle files it under that topic)", codes:["PAT122","PAT123","PAT153","PAT154","PAT155","PAT210"] },
       { date:"2026-11-27", what:"06. Immunopathology", codes:["PAT015","PAT026","PAT027","PAT028","PAT029"] },
-      { date:"2026-12-04", what:"07. Epithelial tumours", codes:["PAT161","PAT162"] },
-      { date:"2026-12-11", what:"08. Mesenchymal and other tumours", codes:["PAT163","PAT164","PAT165","PAT166","PAT167","PAT168","PAT169","PAT170","PAT171"] },
+      /* 07 moved from 4 Dec (cancelled) to 11 Dec — SIS message from the department, 1 Dec 2026 */
+      { date:"2026-12-11", what:"07. Epithelial tumours and 08. Mesenchymal and other tumours", codes:["PAT161","PAT162","PAT163","PAT164","PAT165","PAT166","PAT167","PAT168","PAT169","PAT170","PAT171"] },
       { date:"2026-12-18", what:"14. Gastrointestinal tract", codes:["PAT083","PAT084","PAT085","PAT086","PAT087","PAT088","PAT089","PAT090","PAT091","PAT092","PAT093","PAT094","PAT192","PAT193","PAT194","PAT195","PAT196"] },
       { date:"2027-01-08", what:"10. Cardiovascular system. Credits", codes:["PAT048","PAT049","PAT050","PAT051","PAT052","PAT053","PAT054","PAT055","PAT056","PAT057","PAT058","PAT174"], fixed:true } ] },
   "mpe-sem": {

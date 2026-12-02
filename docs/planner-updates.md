@@ -20,3 +20,4 @@ The rules are in `AUTOMATION.md`.
 - 2026-11-11 · Medical Czech: homework for Wed 18 Nov (exercises 2, 5 and 6, textbook pp. 48–49), from his recording of the 11 Nov seminar.
 - 2026-11-26 · Pathology: Thu 26 Nov lecture (GIT) cancelled due to illness, the lecture is on Moodle as a PDF (SIS message from the department, 26 Nov).
 - 2026-11-30 · Recording of the 30 Nov Pathophysiology practical read: no usable audio, nothing for the planner.
+- 2026-12-02 · Pathology: Fri 4 Dec practical cancelled; both tumour topics (07 epithelial, 08 mesenchymal and other) are covered on Fri 11 Dec (SIS message from the department, 1 Dec).

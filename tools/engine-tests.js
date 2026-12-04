@@ -198,5 +198,9 @@
          "…subjects without a factory (Internal Medicine, Pathology) are never marked or swapped");
       const tmNo = none[1].items.filter(i => NOTE_SUBJECTS[i.subject]);
       ok(tmNo.length > 0 && tmNo.every(i => i.noteHint) && none.slice(2).every(p => p.items.every(i => !i.noteHint)), "…tomorrow's topics without a note say so the evening before, and only tomorrow's"); }
+    { const live = {}; CURRICULUM.forEach(b => b.topics.forEach(([c, t]) => { live[c] = t.toLowerCase(); }));
+      const titles = new Set(Object.values(live)), back = Object.keys(RETIRED_TOPICS)
+        .filter(c => c in live || titles.has(RETIRED_TOPICS[c].title.toLowerCase()) || !SUBJECT[RETIRED_TOPICS[c].subject]);
+      ok(back.length === 0, "a retired code or its title is not back in CURRICULUM, and names a real subject (codes are never reused)", back); }
     return { checks: res.length, fails, failed: res.filter(r => r.indexOf("FAIL") === 0) };
 })()

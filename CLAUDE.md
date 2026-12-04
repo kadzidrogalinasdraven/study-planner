@@ -206,7 +206,7 @@ is the curriculum**, because it is literally what is examined:
 | Pathology | General 47 / Special 108 / Oncological 69 | **224** | the three exam-question PDFs |
 | Pathophysiology II | 4 oral groups (30/35/35/35) + practical 18 | **153** | oral + practical question PDFs, 2026/27 edition |
 | Intro to Internal Medicine II | Propedeutics 24 / ECG+varia 18 | **42** | exam PDF, **2026/27 edition** (`did=357554`, read 2026-09-30) |
-| Pharmacology II | General 35 / Special I 52 / Special II 47 | **134** | the department's 2026-27 Word file, read 2026-10-01, **final** since 2026-10-14 — see below |
+| Pharmacology II | General 35 / Special I 52 / Special II 45 | **132** | the department's 2026-27 Word file, read 2026-10-01, **final** since 2026-10-14; two questions dropped on 2026-11-30 (134 → 132) — see below |
 | Medical Psychology and Ethics | 1 | 20 | SIS syllabus (labels abridged; full text in SIS) |
 | Internal Medicine I | Cardiovascular 10 / Pneumology 4 | 14 | SIS syllabus |
 | Propedeutics of Surgery | 1 | 32 | SIS syllabus |
@@ -469,7 +469,8 @@ on his Mac. The proposal he approved: `~/Projects/advisor/study-planner advisor/
   browsers and the planner's Drive file, and a Mac reader would need a Google consent that Testing
   mode expires every 7 days. The plan is made as if nothing were ticked.
 - **Matching** — the factories' `QUEUE.json` files are read, never written: Pathophysiology by its
-  own `pfy` field (153/153), Pharmacology by exact title (134/134). A topic that stops matching fails
+  own `pfy` field (153/153), Pharmacology by exact title (132/132; the queue's rows for the two retired
+  questions, FB14 and FB38, are skipped — `RETIRED_TOPICS`). A topic that stops matching fails
   the run. Ready = status `done` and the file exists. Twelve Pathophysiology rows hold the file's path
   in `filed`; the file's own date stands in.
 - **`notes.json`** (code → filed date) — `--publish` commits it onto `origin/main` through a temporary
@@ -735,7 +736,7 @@ in auto-generated fields (capacity, schedule links, teacher rosters). Diff the e
 ### Pharmacology: the official list is in, and it is final (2026-10-01, final 2026-10-14)
 
 **The curriculum is the department's own 2026-27 oral list: 134 questions — General 35,
-Special I 52, Special II 47 — all three blocks `sem:"winter"`, all examined at the winter exam.**
+Special I 52, Special II 47 — 132 since two were dropped on 30 Nov 2026 (below); all three blocks `sem:"winter"`, all examined at the winter exam.**
 It is the Word file "Pharmacology Exam Requirements_2026-27.docx", which sits behind the login
 under **`EAP0102100` (Pharmacology I) → Files**, not under Pharmacology II. Linas's verbatim
 transcription, and the department's credit-and-exam rules (still the 2025-26 file), are in his
@@ -751,6 +752,19 @@ questions identical to `CURRICULUM` — the file only carries a trailing space a
 `pha-q` is `current`. The status `prefinal` stays in the code for the next list that needs it.
 **SIS gotcha:** a direct link to a course page shows no Files section even when signed in — sign
 in on the SIS home page first, then open Předměty and search the code from there.
+
+**Two questions dropped (2026-11-30, applied 2026-12-04).** A SIS message from the department to
+the course's students: "For the upcoming examination period, we are removing the following exam
+questions: 105. Antispasmodic drugs, 129. Drugs used for local effect on the skin and mucous
+membranes." The planner check asked; Linas answered "apply 1". `PHA301` and `PHA325` left
+`CURRICULUM` (and `PHA301` left `TOPIC_SIZE`): 132 questions, Special II 45. They are listed in
+`RETIRED_TOPICS`, just below `CURRICULUM`: the codes are never reused (an engine test fails if a
+retired code or title comes back), ticks on them are kept and ignored, and `tools/export-plan.mjs`
+skips the Pharmacology factory's queue rows for them (FB14, FB38). **Without that skip the export
+failed on those two rows** — and after 24 h of failed exports every factory build stops
+(notes-runner `run_slot.sh`). The next dropped question goes into `RETIRED_TOPICS` the same way.
+The department's numbers (105, 129) are four higher than the two questions' places in our flat
+order (101, 125); the titles match the list word for word, and the match is by title.
 
 **The codes are `PHA201`–`PHA334`, and the number means nothing.** Codes are tick keys and belong
 to a question's content, not its place (the `IIM042` rule):

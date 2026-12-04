@@ -24,7 +24,9 @@
    Class-topic dates do not depend on ticks; share topics run in list order.
 
    The factories' queues are read, never written. Pathophysiology is matched by its own `pfy`
-   field, Pharmacology by exact title; any topic that stops matching fails the run, loudly.
+   field, Pharmacology by exact title; any topic that stops matching fails the run, loudly. The one
+   exception: a queue row for a question the department dropped (RETIRED_TOPICS in index.html, since
+   4 Dec 2026) is skipped — the factory may keep its row, the planner no longer plans it.
    Exit 0 when written, 1 on any failure — and then nothing is written or published. */
 import fs from "node:fs";
 import os from "node:os";
@@ -106,12 +108,16 @@ const plan = JSON.parse(run(`(function(T, N, PER, SUBS){
   const pile=bp.backlog.map(function(c){ return row(LINK[c].day, c, "class"); });
   const codes={}; ["pfy","pha"].forEach(function(k){ codes[k]=CODES_OF[k].map(function(c){ return [c, CODE_TITLE[c]]; }); });
   return JSON.stringify({ rows:rows, next:next, pile:pile, differ:differ, codes:codes,
+    retired:(typeof RETIRED_TOPICS==="undefined" ? {} : RETIRED_TOPICS),
     subject:{ pfy:SUBJECT.pfy.short, pha:SUBJECT.pha.short, iim:SUBJECT.iim.short } });
 })(${JSON.stringify(TODAY)}, ${DAYS}, ${NEXT_PER_SUBJECT}, ${JSON.stringify(NEXT_SUBJECTS)})`, "export"));
 if (plan.differ.length) problems.push("the export disagrees with buildPlan on " + plan.differ.join(", "));
 
 // 3. the factories' notes, matched to planner codes
 const norm = (s) => String(s).normalize("NFKC").replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
+// a queue row for a question the department dropped (RETIRED_TOPICS) is skipped, not a failure
+const gone = (sid, code, title) => Object.entries(plan.retired || {})
+  .some(([c, x]) => x.subject === sid && (c === code || norm(x.title) === norm(title)));
 const filedDay = (r, file) => {
   const f = r.filed;
   if (typeof f === "string" && /^\d{4}-\d\d-\d\d$/.test(f)) return f;
@@ -134,7 +140,7 @@ for (const sid of Object.keys(FACTORIES)) {
       else if (norm(r.title) !== norm(t)) problems.push(`${plan.subject.pfy} ${c}: planner "${t}", factory ${r.code} "${r.title}"`);
       else match[c] = r;
     });
-    rows.forEach((r) => { if (!planner.some(([c]) => c === r.pfy)) problems.push(`${qf}: ${r.code} points at ${r.pfy}, not a planner code`); });
+    rows.forEach((r) => { if (!planner.some(([c]) => c === r.pfy) && !gone(sid, r.pfy, r.title)) problems.push(`${qf}: ${r.code} points at ${r.pfy}, not a planner code`); });
   } else {
     const by = {};
     rows.forEach((r) => { (by[norm(r.title)] = by[norm(r.title)] || []).push(r); });
@@ -144,7 +150,7 @@ for (const sid of Object.keys(FACTORIES)) {
       else match[c] = hit[0];
     });
     const used = new Set(Object.values(match));
-    rows.forEach((r) => { if (!used.has(r)) problems.push(`${qf}: ${r.code} "${r.title}" matches no planner title`); });
+    rows.forEach((r) => { if (!used.has(r) && !gone(sid, null, r.title)) problems.push(`${qf}: ${r.code} "${r.title}" matches no planner title`); });
   }
   for (const [c, r] of Object.entries(match)) {
     const file = r.file ? path.join(F.root, r.file) : null;

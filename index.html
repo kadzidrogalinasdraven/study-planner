@@ -523,7 +523,7 @@ const TOPIC_SIZE = {
   PHA201:"S", PHA202:"S", PHA206:"S", PHA207:"S", PHA208:"S", PHA209:"S", PHA218:"S", PHA220:"S",
   PHA227:"S", PHA230:"S", PHA231:"S", PHA233:"S", PHA234:"S", PHA242:"S", PHA244:"S", PHA245:"S",
   PHA259:"S", PHA262:"S", PHA264:"S", PHA277:"S", PHA286:"S", PHA287:"S", PHA288:"S", PHA294:"S",
-  PHA297:"S", PHA301:"S", PHA302:"S", PHA306:"S", PHA307:"S", PHA308:"S", PHA309:"S", PHA310:"S",
+  PHA297:"S", PHA302:"S", PHA306:"S", PHA307:"S", PHA308:"S", PHA309:"S", PHA310:"S",
   PHA312:"S", PHA317:"S", PHA318:"S", PHA321:"S", PHA324:"S", PHA326:"S", PHA327:"S", PHA329:"S",
   PHA332:"S", PHA333:"S", PHA334:"S",
   PHA211:"L", PHA222:"L", PHA225:"L", PHA246:"L", PHA253:"L", PHA255:"L", PHA260:"L", PHA266:"L",
@@ -992,8 +992,8 @@ const SOURCES = {
                note:"Headed “academic year 2026/2027” and read on 30 September 2026. One question more than last year’s list: I.18, Examination of bone metabolism. The second group is printed as “III. ECG + varia” — there is no group II. The oral is one question from each group plus an ECG to describe. Re-read on 8 October 2026: unchanged." },
   "pha-q":   { label:"Pharmacology — the official oral question list",
                edition:"2026/27", status:"current",
-               where:"SIS, logged in · EAP0102100 (Pharmacology I) · Files · General 35 + Special I 52 + Special II 47",
-               note:"The department’s Word file “Pharmacology Exam Requirements_2026-27.docx”, read on 1 October 2026 and again on 14 October: unchanged, all 134 questions word for word. The teacher confirmed by e-mail on 13 October that this is the final list, in SIS and on Moodle. The file has no question numbers and no sub-points. It replaced the 157-question list of 2020." },
+               where:"SIS, logged in · EAP0102100 (Pharmacology I) · Files · General 35 + Special I 52 + Special II 47, two of them removed on 30 Nov 2026 → 132",
+               note:"The department’s Word file “Pharmacology Exam Requirements_2026-27.docx”, read on 1 October 2026 and again on 14 October: unchanged, all 134 questions word for word. The teacher confirmed by e-mail on 13 October that this is the final list, in SIS and on Moodle. The file has no question numbers and no sub-points. It replaced the 157-question list of 2020. On 30 November 2026 the department removed two questions for this examination period by a SIS message — “Antispasmodic drugs” and “Drugs used for local effect on the skin and mucous membranes” — so the planner has 132." },
   "im1-syl": { label:"Internal Medicine I — 2020 course syllabus",
                edition:"2020 · contradicted", status:"stale",
                where:"SIS · EAP0103320 · 10 cardiovascular + 4 pneumology",
@@ -1441,7 +1441,8 @@ const CURRICULUM = [
      those are retired and must never be reused. When the final list arrives, compare by content:
      an unchanged, reworded or moved question keeps its code (and may change block), a new one
      takes the next free number from PHA335, a dropped one retires its code, and the results of
-     a split or a merge are new questions. The number says nothing about the block. */
+     a split or a merge are new questions. The number says nothing about the block.
+     Retired since: PHA301 and PHA325, removed from the exam on 30 Nov 2026 — see RETIRED_TOPICS. */
   { key:"PHA-G", src:"pha-q", subject:"pha", sem:"winter", name:"General pharmacology", topics:[
     ["PHA201","Pharmacology and its subdivisions, origin, and sources of drugs, names of drugs, pharmacopoeia"],
     ["PHA202","Legislation related to the management of drugs, food supplements, and medical devices; regulatory bodies"],
@@ -1547,7 +1548,6 @@ const CURRICULUM = [
     ["PHA298","Pharmacotherapy of peptic ulcer disease and GERD"],
     ["PHA299","Prokinetics, antiemetics, proemetogenic drugs"],
     ["PHA300","Pharmacotherapy of inflammatory bowel disease"],
-    ["PHA301","Antispasmodic drugs"],
     ["PHA302","Hepatoprotective agents, cholagogues"],
     ["PHA303","Drugs in ophthalmology"],
     ["PHA304","Drug addiction"],
@@ -1571,7 +1571,6 @@ const CURRICULUM = [
     ["PHA322","Cytostatics"],
     ["PHA323","Pharmacotherapy of anemia"],
     ["PHA324","Contrast agents"],
-    ["PHA325","Drugs used for local effect on the skin and mucous membranes"],
     ["PHA326","Fat-soluble vitamins"],
     ["PHA327","Water-soluble vitamins"],
     ["PHA328","Pharmacotherapy of osteoporosis"],
@@ -1774,6 +1773,17 @@ const CURRICULUM = [
     ["CZE010","Grammar practiced per student needs"],
   ]},
 ];
+
+/* Questions a department has dropped from its list. Their codes are retired: never reused, never
+   planned or counted. A tick on one is kept and ignored, like any code outside CURRICULUM.
+   tools/export-plan.mjs skips a factory queue row with one of these codes or titles instead of
+   failing the run on it, and tools/engine-tests.js fails if a retired code or title comes back. */
+const RETIRED_TOPICS = {
+  PHA301: { subject:"pha", title:"Antispasmodic drugs", gone:"2026-11-30",
+            why:"removed from the exam by the department (SIS message of 30 Nov 2026, question 105)" },
+  PHA325: { subject:"pha", title:"Drugs used for local effect on the skin and mucous membranes", gone:"2026-11-30",
+            why:"removed from the exam by the department (SIS message of 30 Nov 2026, question 129)" },
+};
 
 /* ── derived indices ────────────────────────────────────────────────────────
    Built once at load. The console warnings are integrity guards, not decoration: a duplicate

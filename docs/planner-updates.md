@@ -21,3 +21,4 @@ The rules are in `AUTOMATION.md`.
 - 2026-11-26 · Pathology: Thu 26 Nov lecture (GIT) cancelled due to illness, the lecture is on Moodle as a PDF (SIS message from the department, 26 Nov).
 - 2026-11-30 · Recording of the 30 Nov Pathophysiology practical read: no usable audio, nothing for the planner.
 - 2026-12-02 · Pathology: Fri 4 Dec practical cancelled; both tumour topics (07 epithelial, 08 mesenchymal and other) are covered on Fri 11 Dec (SIS message from the department, 1 Dec).
+- 2026-12-04 · Pharmacology: two questions removed from the exam for this examination period — “Antispasmodic drugs” and “Drugs used for local effect on the skin and mucous membranes” (SIS message from the department, 30 Nov). Both retired (PHA301, PHA325): the list now has 132 questions; ticks kept, codes never reused. Applied on his OK.

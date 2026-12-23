@@ -737,7 +737,8 @@ const TIMETABLE = [
 /* One-off changes. Cancelled: date → slot ids. Confirm: a date the week rule is unsure about. */
 /* Pathology's own 2026/27 schedules (SIS, did=357295 lectures / 357296 practicals, both dated
    8 Sep 2026): nothing in week 1, and the 15 Oct lecture is "Moodle only". */
-const TIMETABLE_CANCELLED = { "2026-10-01":["pat-lec"], "2026-10-02":["pat-prac"], "2026-10-15":["pat-lec"], "2026-10-16":["mpe-lec"], "2026-11-26":["pat-lec"], "2026-12-04":["pat-prac"], "2026-12-18":["pat-prac"], "2027-01-08":["pat-prac"] };
+const TIMETABLE_CANCELLED = { "2026-10-01":["pat-lec"], "2026-10-02":["pat-prac"], "2026-10-15":["pat-lec"], "2026-10-16":["mpe-lec"], "2026-11-26":["pat-lec"], "2026-12-04":["pat-prac"], "2026-12-18":["pat-prac"], "2027-01-07":["pat-lec"], "2027-01-08":["pat-prac"] };
+  /* 7 Jan 2027 pat-lec: will not take place; the final lecture (lungs and pleura) is on Moodle (SIS message from the department, 21 Dec). */
   /* 4 Dec 2026 pat-prac: cancelled; both tumour topics are covered on Fri 11 Dec (SIS message from the department, 1 Dec). */
   /* 26 Nov 2026 pat-lec: cancelled due to illness, lecture as PDF on Moodle (SIS message from the department, 26 Nov). */
   /* 13 Nov 2026 mpe-lec: cancelled by the SIS message of 9 Nov, reinstated by the SIS message of 10 Nov (starts 12:30). */
@@ -789,7 +790,7 @@ const TIMETABLE_NOTES = {
   "2026-12-17": { "pat-lec":"Pathology of the endocrine system. — Daumová" },
   "2026-12-18": { "pat-prac":"Cancelled (staffing) — the two topics planned for today are on Moodle as video recordings; watch both (SIS message from the department, 17 Dec). Was: 14. Gastrointestinal tract." },
   "2027-01-05": { "iim-prac":"Practical exam window: it is sat in class time in the last two weeks, with the parallel group’s teacher — 5A, doc. Hirmerová — if possible. Bring the “Application for the practical exam / Examination record” form, printed from SIS with your half filled in; once the examiner has written the result on it, hand it in at the 2nd Department of Internal Medicine’s office." },
-  "2027-01-07": { "mpe-sem":"Evaluation of essays.", "pat-lec":"Pathology of the lung, pleura and mediastinum. — Vaňková" },
+  "2027-01-07": { "mpe-sem":"Evaluation of essays.", "pat-lec":"Cancelled — the lecture is on Moodle instead (SIS message from the department, 21 Dec). Was: Pathology of the lung, pleura and mediastinum. — Vaňková" },
   "2027-01-08": { "pat-prac":"No practical — the final practical will not take place, by the department’s earlier agreement; its topic is covered by the Moodle videos (SIS message from the department, 17 Dec). Was: 10. Cardiovascular system. Credits." },
 };
 /* Internal medicine runs one week late from 20 Oct (Linas, 15 Oct 2026): the classes themselves
